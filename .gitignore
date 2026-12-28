@@ -39,3 +39,8 @@ next-env.d.ts
 out_full_export/
 out_full_export/sitemap.xml
 out_full_export/*.zip
+# Local copy of the community data and derived site files
+/directory-data/
+/public/directory/
+/src/content/directory.json
+/reactnative.zip

@@ -1,0 +1,64 @@
+{
+  "connext": {
+    "author": "Easy Street",
+    "reactNative": "https://www.easystreet.be/work/connext",
+    "checked": "28 Dec 2026"
+  },
+  "djlingo": {
+    "author": "Easy Street",
+    "reactNative": "https://www.easystreet.be/work/djlingo",
+    "checked": "28 Dec 2026"
+  },
+  "izimi": {
+    "author": "In The Pocket",
+    "caseStudy": "https://www.inthepocket.com/work/izimi",
+    "reactNative": "https://www.inthepocket.com/blog/react-native-is-here-to-stay",
+    "checked": "28 Dec 2026"
+  },
+  "multipharma": {
+    "author": "In The Pocket",
+    "caseStudy": "https://www.inthepocket.com/work/multipharma",
+    "reactNative": "https://www.inthepocket.com/blog/react-native-is-here-to-stay",
+    "checked": "28 Dec 2026"
+  },
+  "my-viking": {
+    "author": "ACA Group",
+    "reactNative": "https://acagroup.be/en/cases/my-viking-app-mobile-vikings-launches-new-user-friendly-mobile-app",
+    "checked": "28 Dec 2026"
+  },
+  "nuanza": {
+    "author": "Easy Street",
+    "reactNative": "https://www.easystreet.be/work/nuanza",
+    "checked": "28 Dec 2026"
+  },
+  "onecta": {
+    "author": "In The Pocket",
+    "reactNative": "https://www.inthepocket.com/work/daikin",
+    "checked": "28 Dec 2026"
+  },
+  "open-to": {
+    "author": "Easy Street",
+    "reactNative": "https://www.easystreet.be/work/open-to",
+    "checked": "28 Dec 2026"
+  },
+  "reframe": {
+    "author": "Easy Street",
+    "reactNative": "https://www.easystreet.be/work/reframe",
+    "checked": "28 Dec 2026"
+  },
+  "skina": {
+    "author": "Easy Street",
+    "reactNative": "https://www.easystreet.be/work/skina",
+    "checked": "28 Dec 2026"
+  },
+  "uitpas": {
+    "author": "icapps",
+    "reactNative": "https://www.icapps.com/work/publiq-uitpas",
+    "checked": "28 Dec 2026"
+  },
+  "xtra": {
+    "author": "In The Pocket",
+    "reactNative": "https://www.inthepocket.com/blog/react-native-is-here-to-stay",
+    "checked": "28 Dec 2026"
+  }
+}

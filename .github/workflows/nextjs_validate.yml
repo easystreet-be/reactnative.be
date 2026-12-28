@@ -9,5 +9,14 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: easystreet-be/reactnative.be_data
+          path: directory-data
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
       - run: .github/workflows/scripts/bash/export.sh

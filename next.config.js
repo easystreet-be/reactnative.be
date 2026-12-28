@@ -1,20 +1,6 @@
 /** @type {import('next').NextConfig} */
-
-const path = require("path");
-
-const nextConfig = {
-  reactStrictMode: false,
-  env: {
-    locale: "nl",
-    basePath: "/react-native",
-  },
-  images: {
-    unoptimized: true,
-    domains: ["api.reactnative.be"],
-  },
-  sassOptions: {
-    includePaths: [path.join(__dirname, "styles")],
-  },
+module.exports = {
+  output: "export",
+  images: { unoptimized: true },
+  reactStrictMode: true,
 };
-
-module.exports = nextConfig;

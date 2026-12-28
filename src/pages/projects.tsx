@@ -1,30 +1,39 @@
-import ProjectList from "@/components/project/list/ProjectList";
+import Icon from "@/components/Icon";
+import Link from "next/link";
+import { Heading, ProjectGrid } from "@/components/Directory";
 import Meta from "@/components/general/Meta";
-import ProjectListViewModel from "@/viewmodel/project/list/project_list_viewmodel";
-import styles from "@/styles/pages/Index.module.scss";
-import { useEffect } from "react";
-import PageContainer from "@/components/general/PageContainer";
-import { translations } from "@/util/locale/localization";
+import { projects } from "@/content/directory";
+import { listData } from "@/content/structuredData";
 
-const HomePage = () => {
-  const viewModel = ProjectListViewModel();
-
-  useEffect(() => {
-    viewModel.init();
-  }, []);
-
+export default function Projects() {
   return (
     <>
-      <Meta title={translations.projects_meta_title} />
-      <PageContainer>
-        <div className={styles.titleContainer}>
-          <h1>{translations.projects_title}</h1>
-          <p>{translations.projects_subtitle}</p>
+      <Meta
+        title="Projects"
+        description="Explore Belgian React Native apps, browse real screens and see the publishers and teams credited on each project."
+        path="/projects"
+        data={listData("Projects", "/projects", projects)}
+      />
+      <Heading title="Belgian React Native apps">
+        Explore apps and project credits contributed by Belgian teams. The
+        credits describe past work and may differ from the current app or team.{" "}
+        <Link href="/guides/belgian-react-native-apps">
+          Read four Belgian app stories
+        </Link>{" "}
+        or{" "}
+        <Link href="/companies">
+          compare agencies <Icon name="next" />
+        </Link>
+      </Heading>
+      <section>
+        <div className="section-title">
+          <h2>All projects ({projects.length})</h2>
+          <Link href="/contribute">
+            Add yours <Icon name="add" />
+          </Link>
         </div>
-        <ProjectList projects={viewModel.projects} />
-      </PageContainer>
+        <ProjectGrid items={projects} />
+      </section>
     </>
   );
-};
-
-export default HomePage;
+}
