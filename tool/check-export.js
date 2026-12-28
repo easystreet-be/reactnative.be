@@ -17,6 +17,18 @@ const linked = new Set([origin + "/"]);
 const page = (path) =>
   JSDOM.fragment(read((path === "/" ? "index" : path.slice(1)) + ".html"));
 
+const home = page("/");
+assert.ok(home.querySelector('link[rel="icon"][href="/favicon.ico"]'));
+for (const link of home.querySelectorAll('link[rel$="icon"]')) {
+  const href = link.getAttribute("href");
+  assert.ok(href && fs.existsSync("out" + href), "Missing icon " + href);
+}
+assert.deepEqual(
+  fs.readFileSync("out/favicon.ico"),
+  fs.readFileSync("out/favicon/favicon.ico"),
+  "The root and legacy favicons must match"
+);
+
 function structuredData(text, url) {
   const items = JSON.parse(text)["@graph"];
   const types = items.map((item) => item["@type"]);

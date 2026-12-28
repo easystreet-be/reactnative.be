@@ -4,23 +4,23 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <link rel="icon" href="/favicon/favicon.ico" />
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="96x96"
+          href="/favicon/favicon-96x96.png"
+        />
+        <link
+          rel="icon"
+          type="image/svg+xml"
+          sizes="any"
+          href="/favicon/favicon.svg"
+        />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
           href="/favicon/apple-touch-icon.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/favicon/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/favicon/favicon-16x16.png"
         />
         <link rel="manifest" href="/favicon/site.webmanifest" />
         <script
@@ -31,9 +31,10 @@ export default function Document() {
         <link
           rel="mask-icon"
           href="/favicon/safari-pinned-tab.svg"
-          color="#333333"
+          color="#181915"
         />
-        <meta name="msapplication-TileColor" content="#ffffff" />
+        <meta name="msapplication-config" content="/favicon/browserconfig.xml" />
+        <meta name="msapplication-TileColor" content="#fcfcf8" />
         <meta name="theme-color" content="#ffffff"></meta>
       </Head>
       <body>
