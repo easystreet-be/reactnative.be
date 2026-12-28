@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Heading, ProjectGrid } from "@/components/Directory";
 import Meta from "@/components/general/Meta";
 import { projects } from "@/content/directory";
+import { listData } from "@/content/structuredData";
 
 export default function Projects() {
   return (
@@ -11,6 +12,7 @@ export default function Projects() {
         title="Projects"
         description="Explore Belgian React Native apps, browse real screens and see the publishers and teams credited on each project."
         path="/projects"
+        data={listData("Projects", "/projects", projects)}
       />
       <Heading title="Belgian React Native apps">
         Explore apps and project credits contributed by Belgian teams. The

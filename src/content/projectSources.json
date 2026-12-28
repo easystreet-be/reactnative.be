@@ -31,6 +31,11 @@
     "reactNative": "https://www.easystreet.be/work/nuanza",
     "checked": "28 Dec 2026"
   },
+  "onecta": {
+    "author": "In The Pocket",
+    "reactNative": "https://www.inthepocket.com/work/daikin",
+    "checked": "28 Dec 2026"
+  },
   "open-to": {
     "author": "Easy Street",
     "reactNative": "https://www.easystreet.be/work/open-to",
@@ -44,6 +49,16 @@
   "skina": {
     "author": "Easy Street",
     "reactNative": "https://www.easystreet.be/work/skina",
+    "checked": "28 Dec 2026"
+  },
+  "uitpas": {
+    "author": "icapps",
+    "reactNative": "https://www.icapps.com/work/publiq-uitpas",
+    "checked": "28 Dec 2026"
+  },
+  "xtra": {
+    "author": "In The Pocket",
+    "reactNative": "https://www.inthepocket.com/blog/react-native-is-here-to-stay",
     "checked": "28 Dec 2026"
   }
 }

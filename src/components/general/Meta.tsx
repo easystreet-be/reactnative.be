@@ -1,10 +1,13 @@
 import Head from "next/head";
+import type { StructuredData } from "@/content/structuredData";
+
 type Props = {
   title: string;
   description: string;
   path?: string;
   article?: boolean;
   noindex?: boolean;
+  data?: StructuredData;
 };
 export default function Meta({
   title,
@@ -12,6 +15,7 @@ export default function Meta({
   path,
   article,
   noindex,
+  data,
 }: Props) {
   const url = path && "https://reactnative.be" + path;
   const fullTitle = title + " | React Native Belgium";
@@ -31,6 +35,14 @@ export default function Meta({
         property="og:image"
         content="https://reactnative.be/images/reactnativebelgium.png"
       />
+      {data && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
     </Head>
   );
 }

@@ -20,7 +20,7 @@ npm test
 npm start
 ```
 
-The build produces a static site in `out/`. The post-build test reads exported HTML without JavaScript and checks directory links, images, metadata, canonical URLs, the sitemap, legacy routes and campaign codes. Test a new data revision against the site before merging. The initial data release must include Easy Street and Open-to because guides link to them.
+The build produces a static site in `out/`. The post-build test reads exported HTML without JavaScript and checks directory links, images, metadata, canonical URLs, the sitemap, legacy routes and campaign codes. Test a new data revision against the site before merging. The data release must include Easy Street, icapps, Open-to, My Viking, Onecta and UiTPAS because guides link to them.
 
 ## Editorial process
 

@@ -44,6 +44,7 @@ export const guides: Guide[] = [
     resources: [
       { label: "ACA Group", href: "/companies/aca-group" },
       { label: "Easy Street", href: "/companies/easy-street" },
+      { label: "icapps", href: "/companies/icapps" },
       { label: "In The Pocket", href: "/companies/in-the-pocket" },
       { label: "All companies in the directory", href: "/companies" },
       {
@@ -272,15 +273,9 @@ export const guides: Guide[] = [
     ],
     resources: [
       { label: "Open-to project", href: "/projects/open-to" },
-      {
-        label: "In The Pocket on Onecta",
-        href: "https://www.inthepocket.com/work/daikin",
-      },
+      { label: "Onecta project", href: "/projects/onecta" },
       { label: "My Viking project", href: "/projects/my-viking" },
-      {
-        label: "icapps on the UiTPAS MVP",
-        href: "https://www.icapps.com/work/publiq-uitpas",
-      },
+      { label: "UiTPAS project", href: "/projects/uitpas" },
     ],
     service: {
       label: "See more apps built by Easy Street",

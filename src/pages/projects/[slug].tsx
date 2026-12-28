@@ -12,6 +12,7 @@ import {
   contributors,
   projectSummary,
 } from "@/content/directory";
+import { projectData } from "@/content/structuredData";
 
 export const getStaticPaths = () => paths(projects);
 export const getStaticProps: GetStaticProps = ({ params }) => ({
@@ -31,6 +32,7 @@ export default function AppPage({ slug }: { slug: string }) {
         title={p.name + " · App"}
         description={projectSummary(p)}
         path={"/projects/" + p.slug}
+        data={projectData(p, publisher)}
       />
       <Link className="back" href="/projects">
         <Icon name="previous" /> All projects
@@ -46,7 +48,7 @@ export default function AppPage({ slug }: { slug: string }) {
           {p.isSunsetted && <p>This app has been retired. {p.sunsetReason}</p>}
           <div className="actions">
             <a className="button" href={source.href}>
-              Read the case study <Icon name="external" />
+              Read the {source.kind} <Icon name="external" />
             </a>
             {links?.website && links.website !== source.original && (
               <a className="text-link" href={links.website}>
@@ -55,7 +57,8 @@ export default function AppPage({ slug }: { slug: string }) {
             )}
           </div>
           <p className="note">
-            Case study by {source.author} · Checked {source.checked}
+            {source.kind === "article" ? "Article" : "Case study"} by{" "}
+            {source.author} · Checked {source.checked}
           </p>
           {source.reactNative !== source.original && (
             <p className="note">
@@ -145,7 +148,7 @@ export default function AppPage({ slug }: { slug: string }) {
           </div>
         </section>
       )}
-      <Link className="text-link" href="/contribute">
+      <Link className="text-link correction" href="/contribute">
         Suggest a correction <Icon name="next" />
       </Link>
     </>

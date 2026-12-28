@@ -3,6 +3,7 @@ import Link from "next/link";
 import Meta from "@/components/general/Meta";
 import { Heading, CompanyRow } from "@/components/Directory";
 import { companies, agencyFor, service } from "@/content/directory";
+import { listData } from "@/content/structuredData";
 
 export default function Companies() {
   return (
@@ -11,6 +12,7 @@ export default function Companies() {
         title="Companies"
         description="Compare React Native agencies in Belgium by city and client work. Browse the publishers and companies behind Belgian apps."
         path="/companies"
+        data={listData("Companies", "/companies", companies)}
       />
       <Heading title="React Native agencies in Belgium">
         Compare teams by the work they’ve done for clients. We list them

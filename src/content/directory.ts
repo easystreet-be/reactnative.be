@@ -42,6 +42,10 @@ const details: Record<string, { city: string; work: string }> = {
     city: "Hasselt",
     work: "React Native and Expo development, code audits and app takeovers.",
   },
+  icapps: {
+    city: "Antwerp",
+    work: "Strategy, design and development of mobile apps and other digital products.",
+  },
   "in-the-pocket": {
     city: "Ghent",
     work: "Digital product design, engineering and mobile app development.",
@@ -93,12 +97,14 @@ export function contributors(p: Project) {
   );
 }
 export function service(path: string, placement: string) {
-  return (
-    "https://www.easystreet.be" +
-    path +
-    "?utm_source=reactnative.be&utm_medium=referral&utm_campaign=directory&utm_content=" +
-    placement
-  );
+  const url = new URL(path, "https://www.easystreet.be");
+  url.search = new URLSearchParams({
+    utm_source: "reactnative.be",
+    utm_medium: "referral",
+    utm_campaign: "directory",
+    utm_content: placement,
+  }).toString();
+  return url.href;
 }
 export function paths(records: { slug: string }[]) {
   return {

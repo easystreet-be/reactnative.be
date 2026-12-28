@@ -1,10 +1,10 @@
-import Budget from "@/components/Budget";
 import Icon from "@/components/Icon";
 import Link from "next/link";
 import type { GetStaticProps } from "next";
 import Meta from "@/components/general/Meta";
 import { paths, service } from "@/content/directory";
 import { guides } from "@/content/guides";
+import { guideData } from "@/content/structuredData";
 
 export const getStaticPaths = () => paths(guides);
 export const getStaticProps: GetStaticProps = ({ params }) => ({
@@ -19,6 +19,7 @@ export default function Article({ slug }: { slug: string }) {
         title={guide.title}
         path={"/guides/" + slug}
         description={guide.summary}
+        data={guideData(guide)}
       />
       <Link className="back" href="/guides">
         <Icon name="previous" /> All guides
@@ -43,7 +44,6 @@ export default function Article({ slug }: { slug: string }) {
             )}
           </section>
         ))}
-        {guide.service.placement === "guide_cost" && <Budget />}
         <section>
           <h2>Further reading</h2>
           <ul>
@@ -59,14 +59,14 @@ export default function Article({ slug }: { slug: string }) {
             ))}
           </ul>
         </section>
-        <aside className="callout">
+        <div className="callout">
           <a
             className="text-link"
             href={service(guide.service.path, guide.service.placement)}
           >
             {guide.service.label} <Icon name="external" />
           </a>
-        </aside>
+        </div>
       </article>
     </>
   );

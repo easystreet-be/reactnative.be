@@ -17,6 +17,33 @@ const linked = new Set([origin + "/"]);
 const page = (path) =>
   JSDOM.fragment(read((path === "/" ? "index" : path.slice(1)) + ".html"));
 
+function structuredData(text, url) {
+  const items = JSON.parse(text)["@graph"];
+  const types = items.map((item) => item["@type"]);
+  const { pathname } = new URL(url);
+  const expected = {
+    "/": "WebSite",
+    "/companies": "CollectionPage",
+    "/projects": "CollectionPage",
+  };
+  const nested = {
+    companies: "Organization",
+    guides: "Article",
+    projects: "MobileApplication",
+  };
+  assert.equal(
+    types[0],
+    expected[pathname] ?? nested[pathname.split("/")[1]],
+    url
+  );
+  const trail = items.find((item) => item["@type"] === "BreadcrumbList");
+  assert.ok(pathname === "/" || trail, url + " needs breadcrumbs");
+  trail?.itemListElement.forEach(({ item }) =>
+    assert.ok(urls.has(item), url + " has a missing breadcrumb " + item)
+  );
+  assert.ok(items[0].name || items[0].headline, url);
+}
+
 for (const url of urls) {
   const { pathname, origin: host } = new URL(url);
   assert.equal(host, origin);
@@ -35,6 +62,12 @@ for (const url of urls) {
     "Duplicate title on " + url
   );
   titles.add(document.querySelector("title").textContent);
+  const structured = document.querySelectorAll(
+    'script[type="application/ld+json"]'
+  );
+  for (const script of structured) structuredData(script.textContent, url);
+  if (/^\/(?:$|(?:companies|projects)(?:\/|$)|guides\/)/.test(pathname))
+    assert.equal(structured.length, 1, url + " needs structured data");
   document.querySelectorAll("a").forEach((a) => {
     const href = a.getAttribute("href");
     assert.ok(href, "Missing link on " + url);
@@ -62,6 +95,14 @@ for (const url of urls) {
     assert.ok(src && fs.existsSync("out" + src), url + " missing " + src);
     assert.notEqual(img.getAttribute("alt"), null, src);
   });
+}
+for (const path of ["/companies", "/companies/easy-street"]) {
+  assert.ok(
+    page(path).querySelector(
+      'main a[href^="https://www.easystreet.be/contact?"][href$="#call"]'
+    ),
+    path + " needs a link to the contact form"
+  );
 }
 assert.deepEqual(linked, urls, "Every indexable page needs a link");
 for (const [source, guide] of [

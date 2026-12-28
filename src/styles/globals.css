@@ -215,6 +215,7 @@ dt {
   height: 20px;
 }
 .solo-icon {
+  position: relative;
   border-radius: 24%;
   box-shadow: 0 12px 25px #20211724;
 }
@@ -289,6 +290,15 @@ dt {
 .reframe {
   background: #cebee5;
 }
+.onecta {
+  background: #bfe6f5;
+}
+.uitpas {
+  background: #f8c3d3;
+}
+.xtra {
+  background: #d3e8b0;
+}
 .poster.djlingo {
   background: var(--yellow);
 }
@@ -297,7 +307,8 @@ dt {
   aspect-ratio: 1.26;
   isolation: isolate;
 }
-.poster svg {
+.poster svg,
+.preview svg {
   overflow: visible;
   width: 100%;
   position: absolute;
@@ -397,6 +408,7 @@ h2:has(+ .screens) {
   gap: 44px 24px;
 }
 .preview {
+  position: relative;
   aspect-ratio: 1.35;
   gap: 3%;
 }
@@ -422,6 +434,7 @@ h2:has(+ .screens) {
 .project-title img,
 .credits img {
   border-radius: 23%;
+  box-shadow: 0 0 0 1px #1819151f;
 }
 .project-name h3 {
   font-size: 22px;
@@ -486,6 +499,13 @@ h2:has(+ .screens) {
   font-size: 16px;
   margin-top: 16px;
 }
+.correction {
+  display: inline-block;
+  margin-top: 32px;
+}
+section + .correction {
+  margin-top: 0;
+}
 .guide-row p {
   margin-top: 8px;
   max-width: 720px;
@@ -516,7 +536,8 @@ h2:has(+ .screens) {
 }
 .logo-panel.aca-group,
 .logo-panel.wolters-mabeg,
-.logo-panel.mobile-vikings {
+.logo-panel.mobile-vikings,
+.logo-panel.publiq {
   background: #282c37;
 }
 .logo-panel img {
@@ -756,56 +777,5 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
-  }
-}
-.budget {
-  padding: clamp(20px, 4vw, 36px);
-  background: #eef1e8;
-  border-radius: 14px;
-  margin: 42px 0;
-}
-.budget h2 {
-  margin-top: 0;
-}
-.budget label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  font-size: 17px;
-  font-weight: 550;
-  margin-top: 16px;
-}
-.budget input {
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid #777c71;
-  border-radius: 6px;
-  padding: 10px 12px;
-  font: inherit;
-  width: min(100%, 180px);
-  font-variant-numeric: tabular-nums;
-}
-.budget input:focus {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-.budget .error {
-  font-size: 16px;
-  color: #98251b;
-  margin-top: 8px;
-}
-.budget output {
-  display: block;
-  font-weight: 600;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid #acb2a1;
-  font-variant-numeric: tabular-nums;
-}
-@media (max-width: 570px) {
-  .budget input {
-    width: 100%;
   }
 }

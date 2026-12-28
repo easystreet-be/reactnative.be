@@ -4,6 +4,7 @@ import Meta from "@/components/general/Meta";
 import { GuideList, ProjectGrid, Showcase } from "@/components/Directory";
 import { projects, service } from "@/content/directory";
 import { guides } from "@/content/guides";
+import { homeData } from "@/content/structuredData";
 
 export default function Home() {
   const selected = ["my-viking", "open-to", "izimi"].flatMap((id) =>
@@ -15,6 +16,7 @@ export default function Home() {
         title="Belgian apps and agencies"
         description="Explore React Native apps made in Belgium, see which teams worked on them and compare agencies for your next project."
         path="/"
+        data={homeData()}
       />
       <section className="hero">
         <div>

@@ -50,6 +50,26 @@ export function Screen({
   );
 }
 
+function Orbits() {
+  return (
+    <svg viewBox="0 0 420 340" aria-hidden="true">
+      {[-28, 32, 92].map((angle) => (
+        <ellipse
+          key={angle}
+          cx="210"
+          cy="170"
+          rx="245"
+          ry="85"
+          transform={"rotate(" + angle + " 210 170)"}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+      ))}
+    </svg>
+  );
+}
+
 export function ProjectGrid({ items }: { items: Project[] }) {
   return (
     <div className="grid">
@@ -61,13 +81,16 @@ export function ProjectGrid({ items }: { items: Project[] }) {
                 .slice(0, 2)
                 .map((src) => <Screen key={src} src={src} alt="" />)
             ) : (
-              <Image
-                src={p.icon}
-                alt=""
-                width={108}
-                height={108}
-                className="solo-icon"
-              />
+              <>
+                <Orbits />
+                <Image
+                  src={p.icon}
+                  alt=""
+                  width={108}
+                  height={108}
+                  className="solo-icon"
+                />
+              </>
             )}
           </div>
           <div className="project-name">
@@ -90,7 +113,7 @@ export function ProjectGrid({ items }: { items: Project[] }) {
 }
 
 export function Showcase() {
-  const picks = ["djlingo", "my-viking", "nuanza"].flatMap((id) =>
+  const picks = ["djlingo", "my-viking", "multipharma"].flatMap((id) =>
     projects.filter((p) => p.slug === id && p.screens.length > 0)
   );
   const [index, setIndex] = useState(0);
@@ -103,21 +126,7 @@ export function Showcase() {
         href={"/projects/" + app.slug}
         aria-label={"View " + app.name}
       >
-        <svg viewBox="0 0 420 340" aria-hidden="true">
-          {[-28, 32, 92].map((angle) => (
-            <ellipse
-              key={angle}
-              cx="210"
-              cy="170"
-              rx="245"
-              ry="85"
-              transform={"rotate(" + angle + " 210 170)"}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          ))}
-        </svg>
+        <Orbits />
         <div className="phones" key={app.slug}>
           {app.screens.slice(0, 2).map((src) => (
             <Screen key={src} src={src} alt="" priority />
@@ -180,7 +189,7 @@ export function CompanyRow({ company: c }: { company: Company }) {
         {c.slug === "easy-street" && (
           <a
             className="accent"
-            href={service("/services/app-development", "company_build")}
+            href={service("/contact#call", "company_build")}
           >
             Contact Easy Street <Icon name="external" />
           </a>

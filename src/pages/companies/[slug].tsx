@@ -14,6 +14,7 @@ import {
   projects,
   service,
 } from "@/content/directory";
+import { companyData } from "@/content/structuredData";
 
 export const getStaticPaths = () => paths(companies);
 export const getStaticProps: GetStaticProps = ({ params }) => ({
@@ -37,6 +38,7 @@ export default function Profile({ slug }: { slug: string }) {
         }
         path={"/companies/" + slug}
         description={companySummary(c)}
+        data={companyData(c, agency?.city)}
       />
       <Link className="back" href="/companies">
         <Icon name="previous" /> All companies
@@ -75,7 +77,7 @@ export default function Profile({ slug }: { slug: string }) {
               <>
                 <a
                   className="button"
-                  href={service("/services/app-development", "company_build")}
+                  href={service("/contact#call", "company_build")}
                 >
                   Discuss a new app <Icon name="external" />
                 </a>
