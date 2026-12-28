@@ -1,9 +1,4 @@
-# Block all crawlers for /login
-User-agent: *
-Disallow: /login
-
-
 User-agent: *
 Allow: /
 
-Sitemap: https://reactnative.be/sitemap
+Sitemap: https://reactnative.be/sitemap.xml

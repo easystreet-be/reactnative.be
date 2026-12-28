@@ -1,49 +1,36 @@
-import appConfig from "@/config/appConfig";
-import { translations } from "@/util/locale/localization";
 import Head from "next/head";
-import React from "react";
-
-interface MetaProps {
+type Props = {
   title: string;
-}
-
-const defaultProps: MetaProps = {
-  title: appConfig.website.name,
+  description: string;
+  path?: string;
+  article?: boolean;
+  noindex?: boolean;
 };
-
-const Meta = (props: MetaProps) => {
+export default function Meta({
+  title,
+  description,
+  path,
+  article,
+  noindex,
+}: Props) {
+  const url = path && "https://reactnative.be" + path;
+  const fullTitle = title + " | React Native Belgium";
   return (
-    <>
-      <Head>
-        <title>{props.title}</title>
-        <base href="/" />
-        <meta name="title" content={translations.meta_title} />
-        <meta name="description" content={translations.meta_description} />
-        <meta name="keywords" content={translations.meta_keywords} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="og:title" content={translations.meta_title} />
-        <meta name="og:description" content={translations.meta_description} />
-        <meta name="og:type" content="website" />
-        <meta name="og:url" content="https://reactnative.be" />
-        <meta
-          name="og:image"
-          content="https://reactnative.be/images/reactnativebelgium.png"
-        />
-        <meta name="og:image:width" content="1200" />
-        <meta name="og:image:height" content="630" />
-        {Object.keys(appConfig.locales).map((language, index) => (
-          <link
-            key={language}
-            rel="alternate"
-            hrefLang={language}
-            href={Object.values(appConfig.locales)[index]}
-          />
-        ))}
-      </Head>
-    </>
+    <Head>
+      <title>{fullTitle}</title>
+      <meta name="description" content={description} />
+      {url && <link rel="canonical" href={url} />}
+      {noindex && <meta name="robots" content="noindex" />}
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:type" content={article ? "article" : "website"} />
+      {url && <meta property="og:url" content={url} />}
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta
+        property="og:image"
+        content="https://reactnative.be/images/reactnativebelgium.png"
+      />
+    </Head>
   );
-};
-
-Meta.defaultProps = defaultProps;
-
-export default Meta;
+}

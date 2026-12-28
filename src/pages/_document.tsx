@@ -22,16 +22,6 @@ export default function Document() {
           sizes="16x16"
           href="/favicon/favicon-16x16.png"
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100;200;300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <link rel="manifest" href="/favicon/site.webmanifest" />
         <script
           defer

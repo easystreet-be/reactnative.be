@@ -28,6 +28,6 @@ If you encounter any issues or bugs, please report them on our [issue tracker](h
 
 ## Contact
 
-If you have any questions or concerns, please reach out to the maintainers of this repository at [insert maintainer email address]. We are always happy to help and support our contributors.
+If you have any questions or concerns, please reach out to the maintainers of this repository at [hello@easystreet.be](mailto:hello@easystreet.be). We are always happy to help and support our contributors.
 
 Thank you for your contributions and helping to make the "reactnative.be" project better!
